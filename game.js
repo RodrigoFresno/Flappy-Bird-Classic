@@ -14,7 +14,7 @@ function spawnPipe(){const top=Math.floor(Math.random()*(BASE_Y-PIPE_GAP-80))+40
 function drawBg(){ctx.drawImage(sprites.background,0,0,W,BASE_Y)}
 function drawBase(){const b=sprites.base,w=b.width||336;const x=((baseX%w)+w)%w;ctx.drawImage(b,-x,BASE_Y);ctx.drawImage(b,w-x,BASE_Y)}
 function drawPipes(){for(const p of pipes){ctx.save();ctx.translate(p.x+PIPE_W/2,p.top-PIPE_H/2);ctx.scale(1,-1);ctx.drawImage(sprites.pipe,-PIPE_W/2,-PIPE_H/2,PIPE_W,PIPE_H);ctx.restore();ctx.drawImage(sprites.pipe,p.x,p.bottom,PIPE_W,PIPE_H)}}
-function drawBird(){const im=sprites.bird[Math.floor(bird.frame/5)%3];ctx.save();ctx.translate(bird.x,bird.y);ctx.rotate(bird.rot);ctx.drawImage(im,-17,-12,34,24);ctx.restore()}
+function drawBird(){const im=sprites.bird[bird.frame];ctx.save();ctx.translate(bird.x,bird.y);ctx.rotate(bird.rot);ctx.drawImage(im,-17,-12,34,24);ctx.restore()}
 function drawScore(){const str=String(score),width=str.length*16;let x=(W-width)/2;for(const c of str){const im=sprites.numbers[Number(c)];ctx.drawImage(im,x,50);x+=16}}
 function drawReady(){const im=sprites.message;ctx.drawImage(im,(W-im.width)/2,80)}
 function medalFor(s){return s>=40?'PLATINUM':s>=30?'GOLD':s>=20?'SILVER':s>=10?'BRONZE':''}
