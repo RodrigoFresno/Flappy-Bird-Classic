@@ -1,1 +1,1 @@
-{"name":"Flappy Bird Classic","short_name":"Flappy Bird","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#70c5ce","theme_color":"#70c5ce","icons":[{"src":"icons/apple-touch-icon.png","sizes":"180x180","type":"image/png"}]}
+{"name":"Flappy Bird Classic","short_name":"Flappy Bird","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#70c5ce","theme_color":"#70c5ce","icons":[{"src":"icons/icon-180.png","sizes":"180x180","type":"image/png","purpose":"any"}]}
