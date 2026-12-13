@@ -3,7 +3,7 @@ const canvas=document.getElementById('gameCanvas'),ctx=canvas.getContext('2d');
 const W=288,H=512,GROUND_H=112,BASE_Y=H-GROUND_H,GRAVITY=.25,JUMP=-4.6,PIPE_GAP=100,PIPE_DISTANCE=140,PIPE_W=52,PIPE_H=320;
 const spritePaths={background:'sprites/background-day.png',base:'sprites/base.png',bird:['sprites/yellowbird-upflap.png','sprites/yellowbird-midflap.png','sprites/yellowbird-downflap.png'],pipe:'sprites/pipe-green.png',message:'sprites/message.png',gameover:'sprites/gameover.png',numbers:Array.from({length:10},(_,i)=>'sprites/'+i+'.png')};
 const audioPaths={wing:'audio/wing.ogg',point:'audio/point.ogg',hit:'audio/hit.ogg',die:'audio/die.ogg',swoosh:'audio/swoosh.ogg'};
-const sprites={},sounds={};let loaded=0,total=Object.values(spritePaths).reduce((n,v)=>n+(Array.isArray(v)?v.length:1),0)+Object.keys(audioPaths).length,started=false;
+const sprites={},sounds={};let loaded=0,total=Object.values(spritePaths).reduce((n,v)=>n+(Array.isArray(v)?v.length:1),0),started=false;
 function assetDone(){loaded++;if(loaded===total&&!started){started=true;reset();requestAnimationFrame(loop)}}
 for(const [key,path] of Object.entries(spritePaths)){if(Array.isArray(path)){sprites[key]=path.map(src=>{const im=new Image();im.onload=assetDone;im.onerror=assetDone;im.src=src;return im})}else{const im=new Image();im.onload=assetDone;im.onerror=assetDone;im.src=path;sprites[key]=im}}
 for(const [key,path] of Object.entries(audioPaths)){const a=new Audio();a.preload='auto';a.src=path;a.addEventListener('canplaythrough',assetDone,{once:true});a.addEventListener('error',assetDone,{once:true});sounds[key]=a}
